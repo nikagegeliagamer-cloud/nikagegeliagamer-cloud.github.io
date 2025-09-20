@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furti game | Card game with endless joy!</title>
+  <link rel="icon" type="image/png" href="pictures/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Furti</h1>
+        <p>Welcome to the newly published game!</p>
+    </header>
+    <div class="options">
+        <a id="play" href="game.html">Play</a><br>
+        <a id="about" href="about.html">about the game</a>
+    </div>
+
+    <div class="counter">
+        Total plays: <span id="playCount">0</span>
+    </div>
+
+    <footer>
+        <p id="contact">if you notice any glitches please contact me</p>
+        <p id="gmail">email: <a>n8559040@gmail.com</a></p>
+    </footer>
+
+    <script type="module">
+        const firebaseConfig = {
+        apiKey: "AIzaSyA_yOeDcqVGfhsUiVnGw0C7mZzFW2yAfFE",
+        authDomain: "furti-a50fb.firebaseapp.com",
+        databaseURL: "https://furti-a50fb-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "furti-a50fb",
+        storageBucket: "furti-a50fb.firebasestorage.app",
+        messagingSenderId: "625571999145",
+        appId: "1:625571999145:web:b74ce093eab6aeec9268b8",
+        measurementId: "G-TD4R7DJQK3"
+        };
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue, runTransaction } 
+        from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const counterRef = ref(db, "stats/gamesPlayed");
+
+        const playBtn = document.getElementById("play");
+        const counterP = document.getElementById("playCount");
+
+        // Show live updates
+        onValue(counterRef, (snap) => {
+        counterP.textContent = (snap.exists() ? snap.val() : 0);
+        });
+
+        // Increment when clicked
+        playBtn.addEventListener("click", () => {
+        runTransaction(counterRef, (current) => (current || 0) + 1);
+        });
+    </script>
+</body>
+</html>

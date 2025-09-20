@@ -1,0 +1,128 @@
+body{
+    background-image: url(pictures/poker.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+
+}
+.options{
+    margin-top: 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#playAgain{
+    display: none;
+    font-size: 3rem;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+    font-family: sans-serif;
+    padding: 5px 40px;
+    background-color: rgba(0, 170, 0, 0.719);
+    color: rgb(220, 255, 212);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-shadow: 4px 4px 5px black, -4px -4px 5px rgb(55, 170, 55);
+    box-shadow: 3px 3px 10px black;
+}
+#home{
+    display: none;
+    font-size: 3rem;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+    font-family: sans-serif;
+    padding: 5px 40px;
+    background-color: rgba(170, 0, 0, 0.719);
+    color: rgb(220, 255, 212);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    text-shadow: 4px 4px 5px black, -4px -4px 5px rgb(202, 39, 18);
+    box-shadow: 3px 3px 10px black;
+}
+.player{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+.card{
+    max-width: 140px;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+.table{
+    position: fixed;
+    bottom: 44%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+.cardOnTable{
+    max-width: 140px;
+    
+}
+.backs{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+.botcard{
+    width: 140px;
+    border-radius: 8px;
+}
+.pile{
+    position: fixed;
+    bottom: 44%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    padding: 10px;
+}
+.onepile{
+    max-width: 140px;
+    border-radius: 8px;
+    box-shadow: 7px 7px 1px white;
+}
+.card:hover{
+    transform: translateY(-30px);
+    box-shadow: 3px 3px 4px hsl(300, 100%, 62%), -3px -3px 4px hsl(300, 100%, 62%), 3px -3px 4px hsl(300, 100%, 62%), -3px 3px 4px hsl(300, 100%, 62%);
+    background-color: hsl(300, 100%, 62%);
+}
+.eleven{
+    transition: transform 0.2s ease;
+}
+.active{
+    box-shadow: 3px 3px 4px hsl(34, 100%, 62%), -3px -3px 4px hsl(34, 100%, 62%);
+}
+.fade {
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+
+/* Keyframes for fade-out */
+@keyframes fadeOut {
+  from {
+    opacity: 1; /* fully visible */
+  }
+  to {
+    opacity: 0; /* fully invisible */
+  }
+}
